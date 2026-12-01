@@ -13,7 +13,11 @@ kotlin {
     jvmToolchain(libs.versions.javaVersion.get().toInt())
 
     androidLibrary {
-        compileSdk = libs.versions.android.build.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.android.build.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.build.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.android.build.minSdk.get().toInt()
 
         androidResources.enable = true
