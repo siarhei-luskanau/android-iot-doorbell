@@ -5,7 +5,11 @@ plugins {
 
 android {
     namespace = "siarhei.luskanau.iot.doorbell"
-    compileSdk = libs.versions.android.build.compileSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.android.build.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.android.build.compileSdkMinor.get().toInt()
+        }
+    }
 
     defaultConfig {
         minSdk = libs.versions.android.build.minSdk.get().toInt()
