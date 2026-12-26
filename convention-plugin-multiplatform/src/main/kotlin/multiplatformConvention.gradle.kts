@@ -12,7 +12,7 @@ plugins {
 kotlin {
     jvmToolchain(libs.versions.javaVersion.get().toInt())
 
-    androidLibrary {
+    android {
         compileSdk {
             version = release(libs.versions.android.build.compileSdk.get().toInt()) {
                 minorApiLevel = libs.versions.android.build.compileSdkMinor.get().toInt()
@@ -112,6 +112,7 @@ pluginManager.withPlugin("com.google.devtools.ksp") {
             tasks.named("bundleAndroidMainClassesToRuntimeJar") { dependsOn(compileKspJava) }
             tasks.named("bundleLibRuntimeToDirAndroidMain") { dependsOn(compileKspJava) }
             tasks.findByName("processAndroidMainJavaRes")?.dependsOn(compileKspJava)
+            tasks.findByName("compressAndroidMainJavaRes")?.dependsOn(compileKspJava)
         }
     }
 }

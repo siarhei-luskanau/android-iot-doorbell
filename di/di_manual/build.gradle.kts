@@ -3,7 +3,7 @@ plugins {
 }
 
 kotlin {
-    androidLibrary.namespace = "siarhei.luskanau.iot.doorbell.di.manual"
+    android.namespace = "siarhei.luskanau.iot.doorbell.di.manual"
 
     sourceSets {
         androidMain.dependencies {
@@ -23,6 +23,7 @@ kotlin {
             implementation(project(":ui:ui_image_list"))
             implementation(project(":ui:ui_permissions"))
             implementation(project(":ui:ui_splash"))
+            implementation(libs.androidx.paging.runtime.ktx)
             implementation(libs.androidx.work.runtime.ktx)
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.timber)

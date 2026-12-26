@@ -3,7 +3,7 @@ plugins {
 }
 
 kotlin {
-    androidLibrary.namespace = "siarhei.luskanau.iot.doorbell.ui.imagelist"
+    android.namespace = "siarhei.luskanau.iot.doorbell.ui.imagelist"
 
     sourceSets {
         commonMain.dependencies {
